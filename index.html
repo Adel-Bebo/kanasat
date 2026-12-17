@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>كناسات البلدية</title>
+<meta name="theme-color" content="#111214">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="كناسات البلدية">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--pane:light-dark(#fff,#1d1f22);--ink:light-dark(#111214,#eceef0);--mute:light-dark(#5d636b,#9aa0a8);--line:light-dark(#d3d6da,#2e3135);--acc:#ff4f00;--accs:light-dark(#fff0e8,#3a2216);--ok:light-dark(#1f7a3a,#5fd38a);--oks:light-dark(#e6f4ea,#173222);--bad:light-dark(#b3261e,#ff8a80);--bads:light-dark(#fdecea,#3a1a18);--warn:light-dark(#8a5a00,#f2c063);--warns:light-dark(#fff4dc,#3a2e14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,"SF Arabic","Geeza Pro","Segoe UI",Tahoma,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.l{direction:ltr;unicode-bidi:isolate;font-family:-apple-system,"Segoe UI",system-ui,sans-serif}
+.scroll{overflow-x:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<style>
+header{background:#111214;color:#e9eaec;position:sticky;top:0;z-index:20}
+.hd{max-width:1240px;margin:auto;padding:12px 16px 0;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.hd h1{font-size:20px;margin:0;font-weight:700}
+.hd span{color:#9aa0a8;font-size:13px}
+#st{margin-inline-start:auto;font-size:13px;color:#9aa0a8}
+nav{max-width:1240px;margin:auto;display:flex;gap:2px;overflow-x:auto;padding:6px 10px 0;scrollbar-width:none}
+nav a{flex:none;color:#c9ccd1;text-decoration:none;padding:10px 14px 12px;border-bottom:3px solid transparent;font-weight:500;min-height:44px}
+nav a.on{color:#fff;border-color:var(--acc)}
+</style>
+<header>
+ <div class="hd"><h1>مشروع كناسات البلدية</h1><span>2025 – 2026</span><span id="st">جارٍ الاتصال…</span></div>
+ <nav id="nav">
+  <a href="#home">الرئيسية</a><a href="#tenders">المناقصات</a><a href="#sweepers">الكناسات</a><a href="#models">التصنيفات والموديلات</a><a href="#companies">الشركات والمواقع</a><a href="#files">المرفقات</a><a href="#sync">المزامنة والنسخ</a><a href="#help">المساعدة</a>
+ </nav>
+</header>
+
+<style>
+main{max-width:1240px;margin:auto;padding:18px 16px 80px}
+h2{font-size:30px;line-height:1.1;margin:4px 0 6px}
+h3{font-size:18px;margin:22px 0 10px}
+.sub{color:var(--mute);margin:0 0 14px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:1px solid var(--line);background:var(--pane);border-radius:10px;padding:9px 16px;min-height:44px;cursor:pointer;font-weight:500;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.del{color:var(--bad)}
+.sm{min-height:36px;padding:5px 11px;font-size:14px}
+.card{background:var(--pane);border:1px solid var(--line);border-radius:14px;padding:16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.kpis{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px}
+.kpis div{background:var(--pane);padding:14px 16px}
+.kpis b{display:block;font:600 34px/1.1 -apple-system,"Segoe UI",system-ui,sans-serif}
+.kpis span{color:var(--mute);font-size:14px}
+.bar{display:grid;grid-template-columns:minmax(0,10em) 1fr 2.5em;gap:10px;align-items:center;margin:7px 0;font-size:15px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i u{display:block;height:100%;background:var(--acc)}
+.bar b{text-align:center}
+.bar a{color:inherit;text-decoration:none}
+.alerts a{display:flex;justify-content:space-between;padding:11px 12px;border-radius:10px;text-decoration:none;color:var(--ink);border:1px solid var(--line);margin:6px 0;min-height:44px;align-items:center}
+.alerts a b{color:var(--acc);}
+.alerts a.z b{color:var(--ok)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.filters label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:2px;flex:1 1 150px}
+input,select,textarea{font-size:16px;border:1px solid var(--line);background:var(--pane);border-radius:10px;padding:9px 11px;min-height:44px;width:100%}
+textarea{min-height:80px}
+table{width:100%;border-collapse:collapse;background:var(--pane)}
+.tw{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--pane)}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600;background:light-dark(#f4f5f6,#232529)}
+tbody tr{cursor:pointer}
+tbody tr:hover td{background:light-dark(#fafafa,#24272b)}
+.tbd{color:var(--warn);background:var(--warns);padding:1px 8px;border-radius:6px;font-size:13px;white-space:nowrap}
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:13px;background:var(--line);white-space:nowrap}
+.tag.ok{background:var(--oks);color:var(--ok)}.tag.bad{background:var(--bads);color:var(--bad)}.tag.warn{background:var(--warns);color:var(--warn)}
+.empty{padding:28px;text-align:center;color:var(--mute)}
+.kv{display:grid;grid-template-columns:minmax(0,11em) 1fr;gap:8px 16px}
+.kv dt{color:var(--mute)}.kv dd{margin:0}
+.back{color:var(--mute);text-decoration:none;cursor:pointer;background:none;border:0;padding:8px 0;min-height:44px}
+.slots{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.slot{border:1px dashed var(--line);border-radius:12px;padding:12px}
+.slot.has{border-style:solid;border-color:var(--ok);background:var(--oks)}
+.note{padding:11px 14px;border-radius:10px;margin:10px 0;background:var(--accs);border:1px solid color-mix(in srgb,var(--acc) 35%,transparent)}
+.note.err{background:var(--bads);color:var(--bad);border-color:var(--bad)}
+.note.ok{background:var(--oks);color:var(--ok);border-color:var(--ok)}
+@media(max-width:600px){h2{font-size:24px}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:8.5em}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8em;color:var(--mute);font-size:13px}.stack td:empty{display:none}.kv{grid-template-columns:1fr}.kv dt{margin-top:6px}}
+</style>
+<main id="view"><div class="empty">جارٍ تحميل البيانات…</div></main>
+
+<style>
+#dlg{position:fixed;inset:0;background:#000a;z-index:50;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:max(24px,env(safe-area-inset-top)) 12px 40px}
+#box{background:var(--pane);border-radius:16px;width:min(760px,100%);padding:20px}
+#box h3{margin-top:0;font-size:22px}
+.form{display:grid;gap:12px 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.form label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:15px}
+.form .full{grid-column:1/-1}
+.form small{font-weight:400;color:var(--mute)}
+.req::after{content:" *";color:var(--bad)}
+.checks{display:flex;flex-wrap:wrap;gap:6px}
+.checks label{flex-direction:row;font-weight:400;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:6px 12px;min-height:44px}
+.checks input{width:20px;min-height:20px}
+.foot{display:flex;gap:8px;margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+#toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));inset-inline-start:20px;background:#111214;color:#fff;padding:12px 18px;border-radius:12px;z-index:60;max-width:min(440px,90vw)}
+#toast.e{background:var(--bad);color:#fff}
+#print{display:none}
+@media print{body{background:#fff;padding:0}header,main,#dlg,#toast{display:none!important}#print{display:block;color:#000;font-size:12px}#print h1{font-size:18px;margin:4px 0 0}#print h2{font-size:14px;margin:14px 0 6px}.ph{display:flex;justify-content:space-between;border-bottom:2px solid #111;padding-bottom:6px;margin-bottom:10px}#print table{width:100%;border-collapse:collapse;margin-bottom:6px}#print th,#print td{border:1px solid #999;padding:4px 6px;text-align:start;font-size:11px}#print th{background:#eee;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pk th{width:32%}@page{size:A4;margin:12mm}}
+</style>
+<div id="print"></div>
+<div id="dlg" hidden><div id="box"></div></div>
+<div id="toast" hidden></div>
+
+<script>
+(()=>{"use strict";
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const E=s=>s==null?"":String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TBD=v=>v==null||v===""?'<span class="tbd">يُستكمل</span>':E(v);
+const uid=()=>(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)).replace(/-/g,"").slice(0,20);
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const hm=()=>new Date().toTimeString().slice(0,5);
+const now=()=>today()+" "+new Date().toTimeString().slice(0,5);
+const fmtSize=b=>{b=+b||0;return b<1024?b+" B":b<1048576?(b/1024).toFixed(1)+" KB":(b/1048576).toFixed(1)+" MB"};
+const norm=s=>(s||"").replace(/[\s\-_/.]/g,"").toUpperCase();
+
+const TS={tbd:"يُستكمل",preparing:"قيد الإعداد",active:"سارية / قيد التنفيذ",suspended:"متوقفة",completed:"منتهية"};
+const SS={tbd:"يُستكمل",not_received:"لم تُستلم بعد",operating:"تعمل",maintenance:"تحت الصيانة",broken:"معطلة",standby:"احتياط"};
+const SCLS={operating:"ok",maintenance:"warn",broken:"bad",tbd:"warn",active:"ok",suspended:"bad"};
+const DT={PDI:["تقرير فحص ما قبل التسليم","PDI Report","sweeper"],PERF:["تقرير متابعة الأداء","Performance Follow-up","sweeper,tender"],CLAIM:["تقرير مطالبة","Claims Report","sweeper,tender"],CAT_PRODUCT:["كتالوج المنتج","Product Catalogue","model"],CAT_OPERATION:["كتالوج الاستعمال والتشغيل","Operation / User Manual","model"],CAT_SPARE:["كتالوج قطع الغيار","Spare Parts Catalogue","model"],CAT_TROUBLE:["كتالوج استكشاف الأعطال","Troubleshooting Manual","model"],CONTRACT:["مستندات المناقصة / العقد","Contract Documents","tender"],OTHER:["مستند إضافي","Other","tender,sweeper,model"]};
+const CATS4=["CAT_PRODUCT","CAT_OPERATION","CAT_SPARE","CAT_TROUBLE"];
+const COLS=["cats","models","companies","locations","tenders","sweepers","atts"];
+const S={};COLS.forEach(c=>S[c]={});
+const live={};let view="home",detail=null,filt={},stack=[];
+
+const L=o=>Object.values(o);
+const tag=(code,map)=>code?`<span class="tag ${SCLS[code]||""}">${E(map[code]||code)}</span>`:"";
+const tLabel=t=>t?(t.no?t.no:"م"+(t.seq??""))+(t.title&&!/يُستكمل/.test(t.title)?" — "+t.title:""):"";
+const tenders=()=>L(S.tenders).sort((a,b)=>(a.seq??999)-(b.seq??999));
+const cats=()=>L(S.cats).sort((a,b)=>(a.sort??99)-(b.sort??99));
+const byName=o=>L(o).sort((a,b)=>(a.name||"").localeCompare(b.name||"","ar"));
+const nm=x=>x?x.name+(x.en?" ("+x.en+")":""):"";
+const sweeperView=s=>{const t=S.tenders[s.tender];const c=t&&S.companies[t.contractor];return{...s,t,co:c,cat:S.cats[s.cat],mo:S.models[s.model],lo:S.locations[s.loc],atts:L(S.atts).filter(a=>a.et==="sweeper"&&a.eid===s.id)}};
+
+function toast(m,e){const t=$("#toast");t.textContent=m;t.className=e?"e":"";t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,e?7000:3000)}
+function openDlg(h){$("#box").innerHTML=h;$("#dlg").hidden=false;$("#dlg").scrollTop=0}
+function closeDlg(){$("#dlg").hidden=true;$("#box").innerHTML="";formState=null}
+$("#dlg").addEventListener("pointerdown",e=>{if(e.target.id==="dlg")closeDlg()});
+function ask(msg,yes="حذف"){return new Promise(r=>{openDlg(`<h3>تأكيد</h3><p>${msg}</p><p class="sub">لا يمكن التراجع عن هذه العملية.</p><div class="foot"><button class="btn pri" id="y">${E(yes)}</button><button class="btn" id="n">إلغاء</button></div>`);$("#y").onclick=()=>{closeDlg();r(true)};$("#n").onclick=()=>{closeDlg();r(false)}})}
+
+/* ---------- data ---------- */
+/* ---------- storage: on-device (IndexedDB) or Claude account (cloud) ---------- */
+const CLOUD=typeof window.claude?.use==="function";
+let IDB=null,CDB=null,CAS=null,CDL=null;const RAW={};const META={};const MB=1048576;
+function openIDB(){return new Promise((res,rej)=>{const r=indexedDB.open("kanasat",1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore("rec",{keyPath:"k"});d.createObjectStore("files");d.createObjectStore("meta")};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error("أغلق النوافذ الأخرى للتطبيق ثم أعد فتحه"))})}
+function idb(store,mode,f){return new Promise((res,rej)=>{let t;try{t=IDB.transaction(store,mode)}catch(e){return rej(e)}const s=t.objectStore(store);const r=f(s);t.oncomplete=()=>res(r&&"result" in r?r.result:undefined);t.onerror=t.onabort=()=>rej(t.error||new Error("تعذّر الحفظ في ذاكرة الجهاز (قد تكون المساحة ممتلئة)"))})}
+const toB64=b=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(",")[1]||"");fr.onerror=()=>rej(fr.error);fr.readAsDataURL(b)});
+const fromB64=(s,t)=>{const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:t||""})};
+const docId=k=>k.replace("/",":");
+const DIRECT=["application/pdf","image/png","image/jpeg","image/gif","image/webp"],CH=180000;
+function applyAll(recs){for(const k in RAW)delete RAW[k];COLS.forEach(c=>S[c]={});recs.forEach(applyRec)}
+const ST={
+ async init(){
+  if(!CLOUD){IDB=await openIDB();const ks=await idb("meta","readonly",s=>s.getAllKeys()),vs=await idb("meta","readonly",s=>s.getAll());ks.forEach((k,i)=>META[k]=vs[i]);return await idb("rec","readonly",s=>s.getAll())}
+  CDB=await window.claude.use("db");if(!CDB)throw new Error("افتح الصفحة وأنت مسجّل الدخول بحسابك في Claude.");
+  try{CAS=await window.claude.use("assets")}catch(e){}try{CDL=await window.claude.use("downloads")}catch(e){}
+  try{const m=await CDB.doc("cfg/meta").get();if(m.exists)Object.assign(META,m.data())}catch(e){}
+  return await new Promise(res=>{let first=true;const tm=setTimeout(()=>{if(first){first=false;res(null)}},10000);
+   CDB.collection("rec").onSnapshot(snap=>{if(snap.metadata.fromCache&&first)return;const recs=snap.docs.map(d=>d.data());if(first){first=false;clearTimeout(tm);res(recs)}else{applyAll(recs);render()}},
+    e=>{if(first){first=false;clearTimeout(tm);res(null)}toast("انقطع الاتصال بالبيانات — أعد فتح الصفحة",true)})})},
+ async allRecs(){if(!CLOUD)return await idb("rec","readonly",s=>s.getAll());return L(RAW)},
+ async writeRecs(recs){if(!CLOUD)return new Promise((res,rej)=>{const t=IDB.transaction("rec","readwrite"),s=t.objectStore("rec");recs.forEach(r=>s.put(r));t.oncomplete=res;t.onerror=t.onabort=()=>rej(t.error||new Error("تعذّر الحفظ"))});
+  for(const r of recs)await CDB.collection("rec").doc(docId(r.k)).set(r)},
+ async putFile(id,blob){if(!CLOUD)return idb("files","readwrite",s=>s.put(blob,id));const t=blob.type;
+  if(CAS&&DIRECT.includes(t)&&blob.size<=32*MB){const r=await CAS.upload(blob,{type:t});await CDB.doc("fmap/"+id).set({asset:r.id,type:t});return}
+  if(blob.size>25*MB)throw new Error("في نسخة حساب Claude: ملفات غير PDF والصور حتى 25 ميغابايت، وPDF والصور حتى 32 ميغابايت.");
+  const b=await toB64(blob),n=Math.max(1,Math.ceil(b.length/CH));for(let i=0;i<n;i++)await CDB.doc("fblob/"+id+"_"+i).set({d:b.slice(i*CH,(i+1)*CH)});await CDB.doc("fmap/"+id).set({chunks:n,type:t})},
+ async getFile(id){if(!CLOUD)return idb("files","readonly",s=>s.get(id));const m=await CDB.doc("fmap/"+id).get();if(!m.exists)return null;const v=m.data();
+  if(v.asset){const r=await fetch("/_blob/"+v.asset);return r.ok?await r.blob():null}let b="";for(let i=0;i<v.chunks;i++){const s=await CDB.doc("fblob/"+id+"_"+i).get();if(!s.exists)return null;b+=s.data().d}return fromB64(b,v.type)},
+ async hasFile(id){if(!CLOUD)return !!(await idb("files","readonly",s=>s.getKey(id)));return (await CDB.doc("fmap/"+id).get()).exists},
+ async delFile(id){if(!CLOUD)return idb("files","readwrite",s=>s.delete(id));const m=await CDB.doc("fmap/"+id).get();if(!m.exists)return;const v=m.data();if(v.asset&&CAS){try{await CAS.delete(v.asset)}catch(e){}}for(let i=0;i<(v.chunks||0);i++)await CDB.doc("fblob/"+id+"_"+i).delete();await CDB.doc("fmap/"+id).delete()},
+ async clearAll(){if(!CLOUD){await idb("rec","readwrite",s=>s.clear());await idb("files","readwrite",s=>s.clear());return}
+  for(const r of L(RAW)){if(r.col==="atts")await ST.delFile(r.id);await CDB.collection("rec").doc(docId(r.k)).delete()}},
+ async setMeta(k,v){META[k]=v;if(!CLOUD)return idb("meta","readwrite",s=>s.put(v,k));await CDB.doc("cfg/meta").set({...META})},
+ async save(blob,name){if(!CLOUD)return dlLocal(blob,name);if(!CDL)throw new Error("الحفظ غير متاح في هذا العرض");try{await CDL.save({filename:name,data:blob})}catch(e){if(e.code!=="declined")throw new Error(e.message||"تعذّر الحفظ")}}
+};
+function applyRec(r){RAW[r.k]=r;if(!S[r.col])return;if(r.del)delete S[r.col][r.id];else S[r.col][r.id]={...r.data,id:r.id}}
+async function writeRecs(recs){await ST.writeRecs(recs);recs.forEach(applyRec)}
+let stamp=0;const nowMs=()=>{const n=Date.now();stamp=n>stamp?n:stamp+1;return stamp};
+async function put(col,id,data){const d={...data};delete d.id;await writeRecs([{k:col+"/"+id,col,id,data:d,u:nowMs(),del:0}]);changed()}
+async function rm(col,id){await writeRecs([{k:col+"/"+id,col,id,data:null,u:nowMs(),del:1}]);if(col==="atts")await ST.delFile(id);changed()}
+const putFile=(id,b)=>ST.putFile(id,b),getFile=id=>ST.getFile(id),setMeta=(k,v)=>ST.setMeta(k,v);
+function changed(){setMeta("lastChange",Date.now()).catch(()=>{});render()}
+function setStatus(){const le=META.lastExport;$("#st").textContent=(CLOUD?"نسخة حساب Claude":"محفوظ على هذا الجهاز")+(le?" · آخر تصدير "+new Date(le).toLocaleDateString("ar"):" · لم يُصدَّر ملف مزامنة بعد")}
+function dlLocal(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+const dl=(b,n)=>ST.save(b,n);
+const isTouch=()=>navigator.maxTouchPoints>1;
+async function shareOrSave(file){if(!CLOUD&&isTouch()&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]});return}catch(e){if(e.name==="AbortError")return}}await dl(file,file.name)}
+
+let rT=0;function render(){cancelAnimationFrame(rT);rT=requestAnimationFrame(draw)}
+function draw(){
+ $$("#nav a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+view));
+ const V=$("#view");const y=scrollY;
+ try{V.innerHTML=(detail?DETAIL[detail.k](detail.id):VIEWS[view]())}catch(e){V.innerHTML=`<div class="note err">${E(e.message)}</div>`}
+ bindView();scrollTo(0,y)
+}
+function go(v){detail=null;stack=[];view=VIEWS[v]?v:"home";render();scrollTo(0,0)}
+addEventListener("hashchange",()=>go(location.hash.slice(1)));
+function backLbl(d){const p=stack[stack.length-1];if(!p)return d;return p.k==="tender"?"المناقصة "+(S.tenders[p.id]?.no||"م"+(S.tenders[p.id]?.seq??"")):p.k==="sweeper"?"الكناسة "+(S.sweepers[p.id]?.code||""):"الموديل "+(S.models[p.id]?.name||"")}
+function openDetail(k,id){if(detail&&!(detail.k===k&&detail.id===id))stack.push(detail);detail={k,id};render();scrollTo(0,0)}
+
+/* ---------- views ---------- */
+const VIEWS={};const DETAIL={};
+VIEWS.home=()=>{
+ const sw=L(S.sweepers),tn=tenders(),planned=tn.reduce((a,t)=>a+(+t.count||0),0);
+ const bars=(rows)=>{const mx=Math.max(1,...rows.map(r=>r[1]));return rows.map(([n,v,go])=>`<div class="bar"><span>${go?`<a href="#" data-f='${E(JSON.stringify(go))}'>${E(n)}</a>`:E(n)}</span><i><u style="width:${v/mx*100}%"></u></i><b>${v}</b></div>`).join("")||'<div class="sub">لا توجد بيانات بعد</div>'};
+ const byCat=cats().map(c=>[c.name,sw.filter(s=>s.cat===c.id).length,{cat:c.id}]);
+ const byStat=Object.keys(SS).map(k=>[SS[k],sw.filter(s=>(s.status||"tbd")===k).length,{status:k}]);
+ const byMod=L(S.models).map(m=>[m.name,sw.filter(s=>s.model===m.id).length,{model:m.id}]).sort((a,b)=>b[1]-a[1]);
+ const A=[[tn.filter(t=>!t.no).length,"مناقصات بدون رقم","tenders",{miss:"no"}],[tn.filter(t=>!t.contractor).length,"مناقصات بدون شركة منفذة","tenders",{miss:"co"}],[tn.filter(t=>t.count==null||t.count==="").length,"مناقصات بدون عدد كناسات","tenders",{miss:"cnt"}],[tn.filter(t=>t.count!=null&&t.count!==""&&+t.count!==sw.filter(s=>s.tender===t.id).length).length,"مناقصات المسجّل فيها ≠ المقرر","tenders",{miss:"mm"}],[sw.filter(s=>!s.chassis||!s.plate||!s.model||!s.loc).length,"كناسات بياناتها غير مكتملة","sweepers",{miss:"data"}],[sw.filter(s=>!L(S.atts).some(a=>a.eid===s.id&&a.type==="PDI")).length,"كناسات بدون تقرير PDI","sweepers",{miss:"pdi"}],[L(S.models).filter(m=>CATS4.filter(c=>L(S.atts).some(a=>a.eid===m.id&&a.type===c)).length<4).length,"موديلات ينقصها كتالوج","models",{}]];
+ return `<div class="top"><div><h2>${sw.length} كناسة في ${tn.length} مناقصة</h2><p class="sub">المقرر في المناقصات: ${planned||"يُستكمل"} · الموديلات: ${L(S.models).length} · المرفقات: ${L(S.atts).length}</p></div>
+ <div class="row"><button class="btn pri" data-a="newSweeper">+ كناسة</button><button class="btn" data-a="exportAll">تصدير Excel</button></div></div>
+ ${META.lastChange&&(!META.lastExport||META.lastChange>META.lastExport)&&(!META.lastExport||Date.now()-META.lastExport>3*864e5)?`<div class="note">توجد تعديلات لم تُصدَّر في ملف مزامنة منذ ${META.lastExport?"أكثر من 3 أيام":"البداية"}. <a href="#sync">صدّر الآن</a> لحفظ نسخة ونقلها للأجهزة الأخرى.</div>`:""}<div class="kpis"><div><b>${tn.length}</b><span>المناقصات</span></div><div><b>${sw.length}</b><span>الكناسات المسجّلة</span></div><div><b>${planned||"—"}</b><span>المقرر في المناقصات</span></div><div><b>${L(S.companies).length}</b><span>الشركات</span></div><div><b>${L(S.atts).length}</b><span>المرفقات</span></div></div>
+ <div class="grid"><div class="card"><h3 style="margin-top:0">حسب الحالة التشغيلية</h3>${bars(byStat)}</div>
+ <div class="card"><h3 style="margin-top:0">حسب التصنيف</h3>${bars(byCat)}</div>
+ <div class="card"><h3 style="margin-top:0">حسب الموديل</h3>${bars(byMod)}</div>
+ <div class="card alerts"><h3 style="margin-top:0">بيانات تحتاج استكمالًا</h3>${A.map(([n,t,v,f])=>`<a href="#" class="${n?"":"z"}" data-go="${v}" data-f='${E(JSON.stringify(f))}'><span>${t}</span><b>${n}</b></a>`).join("")}</div></div>`;
+};
+
+VIEWS.tenders=()=>{
+ const sw=L(S.sweepers);let list=tenders();const f=filt;
+ if(f.q){const q=f.q.toLowerCase();list=list.filter(t=>[t.no,t.title,t.notes,String(t.seq)].some(x=>(x||"").toLowerCase().includes(q)))}
+ if(f.co)list=list.filter(t=>t.contractor===f.co);if(f.loc)list=list.filter(t=>(t.locs||[]).includes(f.loc));if(f.st)list=list.filter(t=>(t.status||"tbd")===f.st);
+ if(f.miss==="no")list=list.filter(t=>!t.no);if(f.miss==="co")list=list.filter(t=>!t.contractor);if(f.miss==="cnt")list=list.filter(t=>t.count==null||t.count==="");if(f.miss==="mm")list=list.filter(t=>t.count!=null&&t.count!==""&&+t.count!==sw.filter(s=>s.tender===t.id).length);
+ return `<div class="top"><div><h2>المناقصات</h2><p class="sub">${list.length} مناقصة${f.miss?' · <a href="#" data-clear>إلغاء التصفية</a>':""}</p></div><div class="row"><button class="btn pri" data-a="newTender">+ مناقصة</button><button class="btn" data-a="exportTenders">تصدير Excel</button></div></div>
+ <div class="filters"><label>بحث<input id="f_q" value="${E(f.q||"")}" placeholder="رقم المناقصة أو العنوان"></label><label>الشركة المنفذة<select id="f_co">${opts(byName(S.companies),f.co,nm,"الكل")}</select></label><label>الموقع<select id="f_loc">${opts(byName(S.locations),f.loc,nm,"الكل")}</select></label><label>الحالة<select id="f_st">${optsMap(TS,f.st,"الكل")}</select></label></div>
+ <div class="tw scroll"><table class="stack"><thead><tr><th>م</th><th>رقم المناقصة</th><th>الشركة المنفذة / المالكة</th><th>أماكن التنفيذ</th><th>المقرر</th><th>المسجّل</th><th>الحالة</th></tr></thead><tbody>
+ ${list.map(t=>{const n=sw.filter(s=>s.tender===t.id).length;return `<tr data-open="tender:${t.id}"><td>${E(t.seq)}</td><td class="l">${TBD(t.no)}</td><td>${TBD(S.companies[t.contractor]?.name)}</td><td>${TBD((t.locs||[]).map(i=>S.locations[i]?.name).filter(Boolean).join("، "))}</td><td>${t.count??'<span class="tbd">يُستكمل</span>'}</td><td>${t.count!=null&&t.count!==""&&+t.count!==n?`<span class="tag warn">${n}</span>`:n}</td><td>${tag(t.status||"tbd",TS)}</td></tr>`}).join("")||'<tr><td colspan="7" class="empty">لا توجد نتائج</td></tr>'}
+ </tbody></table></div>`;
+};
+
+function sweeperRows(list,showT=true){
+ if(!list.length)return '<div class="tw"><div class="empty">لا توجد كناسات</div></div>';
+ return `<div class="tw scroll"><table class="stack"><thead><tr><th>المعرّف</th>${showT?"<th>المناقصة</th>":""}<th>رقم الشاسية</th><th>رقم اللوحة</th><th>التصنيف</th><th>الموديل</th><th>الموقع</th><th>الحالة</th><th>PDI</th></tr></thead><tbody>
+ ${list.map(s=>{const v=sweeperView(s);return `<tr data-open="sweeper:${s.id}"><td class="l">${E(s.code)}</td>${showT?`<td>${E(tLabel(v.t))}</td>`:""}<td class="l">${TBD(s.chassis)}</td><td class="l">${TBD(s.plate)}</td><td>${TBD(v.cat?.name)}</td><td class="l">${TBD(v.mo?.name)}</td><td>${TBD(v.lo?.name)}</td><td>${tag(s.status||"tbd",SS)}</td><td>${v.atts.some(a=>a.type==="PDI")?'<span class="tag ok">✓</span>':'<span class="tag bad">لا</span>'}</td></tr>`}).join("")}</tbody></table></div>`;
+}
+function filterSweepers(f){
+ let list=L(S.sweepers).sort((a,b)=>((S.tenders[a.tender]?.seq??999)-(S.tenders[b.tender]?.seq??999))||String(a.code).localeCompare(String(b.code)));
+ if(f.q){const q=f.q.toLowerCase(),n=norm(f.q);list=list.filter(s=>(s.code||"").toLowerCase().includes(q)||(n&&(s.chassisN||"").includes(n))||(s.plate||"").toLowerCase().includes(q)||(S.tenders[s.tender]?.no||"").toLowerCase().includes(q)||(s.notes||"").toLowerCase().includes(q))}
+ if(f.tender)list=list.filter(s=>s.tender===f.tender);if(f.co)list=list.filter(s=>S.tenders[s.tender]?.contractor===f.co);if(f.loc)list=list.filter(s=>s.loc===f.loc);
+ if(f.cat)list=list.filter(s=>s.cat===f.cat);if(f.model)list=list.filter(s=>s.model===f.model);if(f.status)list=list.filter(s=>(s.status||"tbd")===f.status);
+ if(f.miss==="data")list=list.filter(s=>!s.chassis||!s.plate||!s.model||!s.loc);
+ if(f.miss==="pdi")list=list.filter(s=>!L(S.atts).some(a=>a.eid===s.id&&a.type==="PDI"));
+ return list;
+}
+VIEWS.sweepers=()=>{
+ const f=filt,list=filterSweepers(f),mods=byName(S.models).filter(m=>!f.cat||m.cat===f.cat);
+ return `<div class="top"><div><h2>الكناسات</h2><p class="sub">${list.length} كناسة${Object.values(f).some(Boolean)?' · <a href="#" data-clear>مسح التصفية</a>':""}</p></div><div class="row"><button class="btn pri" data-a="newSweeper">+ كناسة</button><button class="btn" data-a="exportSweepers">تصدير Excel</button></div></div>
+ <div class="filters"><label>بحث: معرّف، شاسية، لوحة، رقم مناقصة<input id="f_q" value="${E(f.q||"")}"></label>
+ <label>المناقصة<select id="f_tender">${opts(tenders(),f.tender,tLabel,"الكل")}</select></label><label>الشركة<select id="f_co">${opts(byName(S.companies),f.co,nm,"الكل")}</select></label>
+ <label>الموقع<select id="f_loc">${opts(byName(S.locations),f.loc,nm,"الكل")}</select></label><label>التصنيف<select id="f_cat">${opts(cats(),f.cat,nm,"الكل")}</select></label>
+ <label>الموديل<select id="f_model">${opts(mods,f.model,m=>m.name,"الكل")}</select></label><label>الحالة<select id="f_status">${optsMap(SS,f.status,"الكل")}</select></label>
+ <label>نواقص<select id="f_miss"><option value="">—</option><option value="data" ${f.miss==="data"?"selected":""}>بيانات غير مكتملة</option><option value="pdi" ${f.miss==="pdi"?"selected":""}>بدون PDI</option></select></label></div>
+ ${sweeperRows(list)}`;
+};
+
+VIEWS.models=()=>`<div class="top"><div><h2>التصنيفات والموديلات</h2><p class="sub">أسماء التصنيفات قابلة للتعديل في أي وقت. كتالوجات كل موديل تُرفق من صفحته.</p></div><div class="row"><button class="btn pri" data-a="newModel">+ موديل</button><button class="btn" data-a="newCat">+ تصنيف</button></div></div>
+ ${cats().map(c=>{const ms=byName(S.models).filter(m=>m.cat===c.id);const n=L(S.sweepers).filter(s=>s.cat===c.id).length;
+ return `<div class="card" style="margin-bottom:12px"><div class="top" style="margin:0"><h3 style="margin:0">${E(c.name)} ${c.en?`<span class="l sub">${E(c.en)}</span>`:""} <span class="sub" style="font-weight:400">· ${ms.length} موديل · ${n} كناسة</span></h3><div class="row"><button class="btn sm" data-a="editCat" data-id="${c.id}">إعادة تسمية</button><button class="btn sm" data-a="newModel" data-id="${c.id}">+ موديل</button><button class="btn sm del" data-a="delCat" data-id="${c.id}">حذف</button></div></div>
+ ${ms.length?`<div class="scroll" style="margin-top:10px"><table class="stack"><thead><tr><th>الموديل</th><th>الشركة المصنّعة</th><th>الكناسات</th><th>الكتالوجات</th></tr></thead><tbody>${ms.map(m=>{const k=CATS4.filter(x=>L(S.atts).some(a=>a.eid===m.id&&a.type===x)).length;return `<tr data-open="model:${m.id}"><td class="l">${E(m.name)}</td><td class="l">${E(m.maker||"")}</td><td>${L(S.sweepers).filter(s=>s.model===m.id).length}</td><td><span class="tag ${k===4?"ok":"warn"}">${k} / 4</span></td></tr>`}).join("")}</tbody></table></div>`:'<p class="sub" style="margin:8px 0 0">لا توجد موديلات بعد.</p>'}</div>`}).join("")||'<div class="empty">لا توجد تصنيفات. أضف تصنيفًا.</div>'}`;
+
+VIEWS.companies=()=>{
+ const tn=L(S.tenders);
+ return `<div class="top"><div><h2>الشركات والمواقع</h2><p class="sub">الشركة المنفذة للمناقصة هي نفسها الشركة المالكة لكناساتها.</p></div></div>
+ <div class="grid"><div><div class="top"><h3 style="margin:0">الشركات (${L(S.companies).length})</h3><button class="btn pri sm" data-a="newCo">+ شركة</button></div>
+ <div class="tw"><table><tbody>${byName(S.companies).map(c=>`<tr data-a="editCo" data-id="${c.id}"><td>${E(c.name)}${c.en?`<div class="l sub" style="margin:0">${E(c.en)}</div>`:""}${c.phone?`<div class="l sub" style="margin:0">${E(c.phone)}</div>`:""}</td><td style="text-align:end">${tn.filter(t=>t.contractor===c.id).length} مناقصة</td></tr>`).join("")||'<tr><td class="empty">لا توجد شركات بعد</td></tr>'}</tbody></table></div></div>
+ <div><div class="top"><h3 style="margin:0">المواقع (${L(S.locations).length})</h3><button class="btn pri sm" data-a="newLoc">+ موقع</button></div>
+ <div class="tw"><table><tbody>${byName(S.locations).map(l=>`<tr data-a="editLoc" data-id="${l.id}"><td>${E(l.name)}${l.area?`<div class="sub" style="margin:0">${E(l.area)}</div>`:""}</td><td style="text-align:end">${L(S.sweepers).filter(s=>s.loc===l.id).length} كناسة</td></tr>`).join("")||'<tr><td class="empty">لا توجد مواقع بعد</td></tr>'}</tbody></table></div></div></div>`;
+};
+
+function attLabel(a){return a.et==="tender"?"مناقصة "+tLabel(S.tenders[a.eid]):a.et==="sweeper"?"كناسة "+(S.sweepers[a.eid]?.code||""):"موديل "+(S.models[a.eid]?.name||"")}
+function attRows(list,showE){
+ if(!list.length)return '<div class="tw"><div class="empty">لا توجد مرفقات</div></div>';
+ return `<div class="tw scroll"><table class="stack"><thead><tr><th>الملف</th><th>النوع</th>${showE?"<th>مرتبط بـ</th>":""}<th>الحجم</th><th>أُضيف</th><th></th></tr></thead><tbody>${list.sort((a,b)=>(b.added||"").localeCompare(a.added||"")).map(a=>`<tr><td><span class="l">${E(a.name)}</span>${a.desc?`<div class="sub" style="margin:0">${E(a.desc)}</div>`:""}</td><td>${E(DT[a.type]?.[0]||a.type)}</td>${showE?`<td><a href="#" data-open="${a.et}:${a.eid}">${E(attLabel(a))}</a></td>`:""}<td>${fmtSize(a.size)}</td><td>${E(a.added)}</td>
+ <td><div class="row" style="flex-wrap:nowrap"><button class="btn sm" data-a="openFile" data-id="${a.id}">فتح</button><button class="btn sm" data-a="getFile" data-id="${a.id}">حفظ</button><button class="btn sm" data-a="editAtt" data-id="${a.id}">تعديل</button><button class="btn sm del" data-a="delAtt" data-id="${a.id}">حذف</button></div></td></tr>`).join("")}</tbody></table></div>`;
+}
+VIEWS.files=()=>{const f=filt;let list=L(S.atts);if(f.q){const q=f.q.toLowerCase();list=list.filter(a=>(a.name+" "+(a.desc||"")).toLowerCase().includes(q))}if(f.type)list=list.filter(a=>a.type===f.type);if(f.et)list=list.filter(a=>a.et===f.et);
+ return `<div class="top"><div><h2>المرفقات والتقارير</h2><p class="sub">${list.length} ملف. للإرفاق افتح المناقصة أو الكناسة أو الموديل.</p></div></div>
+ <div class="filters"><label>بحث في الاسم أو الوصف<input id="f_q" value="${E(f.q||"")}"></label><label>مرتبط بـ<select id="f_et">${optsMap({tender:"مناقصة",sweeper:"كناسة",model:"موديل"},f.et,"الكل")}</select></label><label>نوع المستند<select id="f_type">${optsMap(Object.fromEntries(Object.entries(DT).map(([k,v])=>[k,v[0]])),f.type,"الكل")}</select></label></div>${attRows(list,true)}`};
+
+VIEWS.help=()=>`<h2>المساعدة</h2><div class="grid" style="margin-top:12px">
+<div class="card"><h3 style="margin-top:0">التثبيت على الآيباد</h3><ol><li>افتح رابط التطبيق في <b>Safari</b> مرة واحدة والإنترنت متصل.</li><li>اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية».</li><li>من الآن افتحه من أيقونته فقط؛ يعمل دون إنترنت والبيانات محفوظة داخل الآيباد.</li></ol><p class="sub">مهم: بيانات الأيقونة منفصلة عن بيانات Safari، فاستخدم الأيقونة دائمًا.</p></div>
+<div class="card"><h3 style="margin-top:0">التثبيت على الكمبيوتر</h3><ol><li>افتح نفس الرابط في Edge أو Chrome.</li><li>اضغط زر «تثبيت التطبيق» في شريط العنوان (أو القائمة ← التطبيقات ← تثبيت).</li><li>يظهر في قائمة ابدأ وسطح المكتب ويعمل دون إنترنت.</li></ol></div>
+<div class="card"><h3 style="margin-top:0">نقل البيانات بين الأجهزة وحساب Claude</h3><ol><li>«المزامنة والنسخ» ← «تصدير الملف».</li><li>انقل الملف (AirDrop، Files، iCloud Drive، فلاش، بريد).</li><li>على الجهاز الآخر أو صفحة حسابك في Claude: «استيراد» ← «دمج».</li></ol><p class="sub">الدمج يحتفظ بأحدث نسخة من كل سجل، فلا تضيع تعديلات أي جهاز.</p></div>
+<div class="card"><h3 style="margin-top:0">الإدخال</h3><ol><li>سمِّ التصنيفات من «التصنيفات والموديلات».</li><li>أضف الموديلات وأرفق كتالوجاتها الأربعة.</li><li>استكمل المناقصات الـ19.</li><li>أضف الكناسات وأرفق تقارير PDI والأداء والمطالبات.</li></ol></div>
+<div class="card"><h3 style="margin-top:0">المرفقات والتقارير</h3><ul><li>أي نوع ملف حتى 300 ميغابايت، ويمكن التصوير بالكاميرا.</li><li>«فتح» يعرض الصورة أو يفتح الملف في Acrobat / Files.</li><li>«طباعة / PDF» في صفحة المناقصة أو الكناسة: اختر «حفظ في الملفات» أو الطابعة.</li><li>«تصدير Excel» في القوائم.</li></ul></div>
+<div class="card"><h3 style="margin-top:0">حماية البيانات</h3><ul><li>صدّر ملف مزامنة أسبوعيًا على الأقل واحفظه في iCloud Drive أو فلاش؛ هو نسختك الاحتياطية.</li><li>حذف أيقونة التطبيق من الآيباد يحذف بياناته منه.</li><li>رقم الشاسية لا يتكرر، ولا يمكن حذف سجل مرتبط بسجلات أخرى.</li></ul></div></div>`;
+
+/* ---------- details ---------- */
+DETAIL.tender=id=>{const t=S.tenders[id];if(!t)return '<div class="empty">المناقصة غير موجودة</div>';const sw=filterSweepers({tender:id});const co=S.companies[t.contractor];
+ return `<button class="back" data-back>→ ${backLbl("المناقصات")}</button><div class="top"><div><h2>${t.no?`<span class="l">${E(t.no)}</span>`:"المناقصة م"+E(t.seq)}</h2><p class="sub">${E(t.title||"")}</p></div><div class="row"><button class="btn pri" data-a="editTender" data-id="${id}">تعديل</button><button class="btn" data-a="newSweeper" data-id="${id}">+ كناسة لهذه المناقصة</button><button class="btn" data-a="printTender" data-id="${id}">طباعة / PDF</button><button class="btn del" data-a="delTender" data-id="${id}">حذف</button></div></div>
+ <div class="card"><dl class="kv"><dt>رقم المناقصة</dt><dd class="l">${TBD(t.no)}</dd><dt>الفترة</dt><dd>${E(t.period||"")}</dd><dt>الشركة المنفذة / المالكة</dt><dd>${TBD(co&&nm(co))}</dd><dt>أماكن التنفيذ</dt><dd>${TBD((t.locs||[]).map(i=>S.locations[i]?.name).filter(Boolean).join("، "))}</dd><dt>عدد الكناسات المقرر / المسجّل</dt><dd>${t.count??'<span class="tbd">يُستكمل</span>'} / ${sw.length}</dd><dt>الحالة</dt><dd>${tag(t.status||"tbd",TS)}</dd><dt>البدء / الانتهاء</dt><dd>${E(t.start||"—")} / ${E(t.end||"—")}</dd><dt>ملاحظات</dt><dd>${E(t.notes||"—")}</dd></dl></div>
+ <h3>الكناسات (${sw.length})</h3>${sweeperRows(sw,false)}
+ <div class="top" style="margin-top:22px"><h3 style="margin:0">مرفقات المناقصة</h3><button class="btn pri sm" data-a="upload" data-id="tender:${id}">+ إرفاق</button></div>${attRows(L(S.atts).filter(a=>a.et==="tender"&&a.eid===id))}`};
+DETAIL.sweeper=id=>{const s0=S.sweepers[id];if(!s0)return '<div class="empty">الكناسة غير موجودة</div>';const s=sweeperView(s0);
+ return `<button class="back" data-back>→ ${backLbl("الكناسات")}</button><div class="top"><div><h2 class="l" style="text-align:start">${E(s.code)}</h2><p class="sub">${E(s.mo?.name||"")} ${s.cat?"· "+E(s.cat.name):""}</p></div><div class="row"><button class="btn pri" data-a="editSweeper" data-id="${id}">تعديل</button><button class="btn" data-a="printSweeper" data-id="${id}">طباعة / PDF</button><button class="btn del" data-a="delSweeper" data-id="${id}">حذف</button></div></div>
+ <div class="grid"><div class="card"><dl class="kv"><dt>المناقصة</dt><dd><a href="#" data-open="tender:${s.tender}">${E(tLabel(s.t))}</a></dd><dt>الشركة المنفذة / المالكة</dt><dd>${TBD(s.co&&nm(s.co))}</dd><dt>التصنيف</dt><dd>${TBD(s.cat?.name)}</dd><dt>الموديل</dt><dd class="l">${s.mo?`<a href="#" data-open="model:${s.model}">${E(s.mo.name)}</a>`:TBD()}</dd><dt>رقم الشاسية</dt><dd class="l">${TBD(s.chassis)}</dd><dt>رقم اللوحة المعدنية</dt><dd class="l">${TBD(s.plate)}</dd><dt>موقع التشغيل</dt><dd>${TBD(s.lo?.name)}</dd><dt>الاستلام / التشغيل</dt><dd>${E(s.recv||"—")} / ${E(s.comm||"—")}</dd><dt>الحالة التشغيلية</dt><dd>${tag(s.status||"tbd",SS)}</dd><dt>ملاحظات</dt><dd>${E(s.notes||"—")}</dd></dl></div>
+ <div class="card"><h3 style="margin-top:0">سجل مواقع التشغيل</h3>${(s.hist||[]).length?`<table><thead><tr><th>الموقع</th><th>من</th><th>إلى</th></tr></thead><tbody>${[...s.hist].reverse().map(h=>`<tr><td>${E(S.locations[h.loc]?.name||"—")}</td><td>${E(h.from||"")}</td><td>${h.to?E(h.to):'<span class="tag ok">حالي</span>'}</td></tr>`).join("")}</tbody></table>`:'<p class="sub">يُسجَّل تلقائيًا عند تغيير موقع التشغيل.</p>'}</div></div>
+ <div class="top" style="margin-top:22px"><h3 style="margin:0">التقارير والمرفقات (PDI، الأداء، المطالبات)</h3><button class="btn pri sm" data-a="upload" data-id="sweeper:${id}">+ إرفاق</button></div>${attRows(s.atts)}`};
+DETAIL.model=id=>{const m=S.models[id];if(!m)return '<div class="empty">الموديل غير موجود</div>';const atts=L(S.atts).filter(a=>a.et==="model"&&a.eid===id);
+ return `<button class="back" data-back>→ ${backLbl("التصنيفات والموديلات")}</button><div class="top"><div><h2 class="l" style="text-align:start">${E(m.name)}</h2><p class="sub">${E(S.cats[m.cat]?.name||"")} ${m.maker?"· "+E(m.maker):""}</p></div><div class="row"><button class="btn pri" data-a="editModel" data-id="${id}">تعديل</button><button class="btn del" data-a="delModel" data-id="${id}">حذف</button></div></div>
+ <div class="card"><dl class="kv"><dt>Model Name</dt><dd class="l">${E(m.name)}</dd><dt>الشركة المصنّعة</dt><dd class="l">${E(m.maker||"—")}</dd><dt>الوصف بالعربية</dt><dd>${E(m.desc||"—")}</dd><dt>مصطلحات فنية</dt><dd class="l">${E(m.terms||"—")}</dd><dt>عدد الكناسات</dt><dd>${L(S.sweepers).filter(s=>s.model===id).length}</dd></dl></div>
+ <h3>الكتالوجات</h3><div class="slots">${CATS4.map(c=>{const h=atts.filter(a=>a.type===c);return `<div class="slot ${h.length?"has":""}"><b>${DT[c][0]}</b><div class="l sub" style="margin:0">${DT[c][1]}</div>${h.map(a=>`<div><a href="#" data-a="openFile" data-id="${a.id}">${E(a.name)}</a></div>`).join("")||'<div class="sub" style="margin:4px 0">غير مرفق</div>'}<button class="btn sm" style="margin-top:6px" data-a="upload" data-id="model:${id}" data-t="${c}">${h.length?"+ إصدار آخر":"إرفاق"}</button></div>`}).join("")}</div>
+ <h3>كل مرفقات الموديل</h3>${attRows(atts)}`};
+
+/* ---------- helpers for forms ---------- */
+function opts(list,val,lab,empty="— اختر —"){return `<option value="">${E(empty)}</option>`+list.map(x=>`<option value="${E(x.id)}" ${x.id===val?"selected":""}>${E(lab(x))}</option>`).join("")}
+function optsMap(m,val,empty){return (empty!=null?`<option value="">${E(empty)}</option>`:"")+Object.entries(m).map(([k,v])=>`<option value="${k}" ${k===val?"selected":""}>${E(v)}</option>`).join("")}
+let formState=null;
+function form(title,fields,rec,onSave,extra=""){
+ formState={title,fields:fields.map(f=>f.n)};
+ openDlg(`<h3>${E(title)}</h3><form class="form" id="frm">${fields.map(f=>{const v=rec[f.n]??f.v??"";const lab=`<span class="${f.req?"req":""}">${E(f.ar)}${f.en?` <small class="l">(${E(f.en)})</small>`:""}</span>${f.hint?`<small>${E(f.hint)}</small>`:""}`;
+  const inp=f.html!=null?f.html:f.sel!=null?`<select id="i_${f.n}" name="${f.n}">${f.sel}</select>`:f.ta?`<textarea id="i_${f.n}" name="${f.n}">${E(v)}</textarea>`:`<input id="i_${f.n}" name="${f.n}" type="${f.t||"text"}" value="${E(v)}" ${f.ltr?'dir="ltr"':""} ${f.t==="number"?'inputmode="numeric" min="0"':""} autocomplete="off">`;
+  return `<label class="${f.full?"full":""}" data-f="${f.n}">${lab}${inp}</label>`}).join("")}</form>${extra}<div id="ferr"></div>
+ <div class="foot"><button class="btn pri" id="sv">حفظ</button><button class="btn" id="cn">إلغاء</button></div>`);
+ $("#cn").onclick=closeDlg;$("#frm").onsubmit=e=>e.preventDefault();
+ $("#sv").onclick=async()=>{const d={};$$("#frm [name]").forEach(el=>d[el.name]=el.value.trim());
+  for(const f of fields)if(f.req&&!d[f.n]){err(`الحقل «${f.ar}» مطلوب.`);return}
+  $("#sv").disabled=true;try{await onSave(d);closeDlg();toast("تم الحفظ")}catch(e){err(e.message||String(e))}finally{const b=$("#sv");if(b)b.disabled=false}};
+}
+const err=m=>{$("#ferr").innerHTML=m?`<div class="note err">${E(m)}</div>`:""};
+const clean=o=>{const r={};for(const[k,v]of Object.entries(o))if(v!==""&&v!=null)r[k]=v;return r};
+async function quickAdd(col,sel,label){openSub(label,async name=>{const id=uid();await put(col,id,{name});S[col][id]={id,name};sel.insertAdjacentHTML("beforeend",`<option value="${id}" selected>${E(name)}</option>`);if(col==="locations"){const b=$("#locs");b&&b.insertAdjacentHTML("beforeend",`<label><input type="checkbox" value="${id}" checked> ${E(name)}</label>`)}})}
+function openSub(label,cb){const w=document.createElement("div");w.className="card";w.style.marginTop="10px";w.innerHTML=`<label style="display:flex;flex-direction:column;gap:4px;font-weight:600">${E(label)}<input id="subv"></label><div class="row" style="margin-top:8px"><button class="btn pri sm" id="subok">إضافة</button><button class="btn sm" id="subno">إلغاء</button></div>`;$("#ferr").before(w);$("#subv").focus();$("#subno").onclick=()=>w.remove();$("#subok").onclick=async()=>{const v=$("#subv").value.trim();if(!v)return;try{await cb(v);w.remove();toast("تمت الإضافة")}catch(e){toast(e.message,true)}}}
+
+/* ---------- actions ---------- */
+const ACT={};
+ACT.newTender=()=>ACT.editTender(null);
+ACT.editTender=id=>{const t=id?S.tenders[id]:{period:"2025–2026",status:"tbd",seq:Math.max(0,...L(S.tenders).map(x=>+x.seq||0))+1,locs:[]};
+ const checks=`<div class="checks" id="locs">${byName(S.locations).map(l=>`<label><input type="checkbox" value="${l.id}" ${(t.locs||[]).includes(l.id)?"checked":""}> ${E(l.name)}</label>`).join("")}</div><button type="button" class="btn sm" id="addLoc" style="margin-top:6px">+ موقع جديد</button>`;
+ form(id?"تعديل مناقصة":"إضافة مناقصة",[{n:"seq",ar:"الرقم التسلسلي",t:"number"},{n:"no",ar:"رقم المناقصة",en:"Tender No.",ltr:true,hint:"اتركه فارغًا إن لم يُعرف"},{n:"title",ar:"عنوان المناقصة",full:true},{n:"period",ar:"الفترة"},{n:"status",ar:"الحالة",sel:optsMap(TS,t.status||"tbd")},
+  {n:"contractor",ar:"الشركة المنفذة / المالكة",en:"Contractor / Owner",html:`<div class="row" style="flex-wrap:nowrap"><select id="i_contractor" name="contractor">${opts(byName(S.companies),t.contractor,nm,"— يُستكمل —")}</select><button type="button" class="btn sm" id="addCo">+ جديد</button></div>`},
+  {n:"count",ar:"عدد الكناسات في المناقصة",t:"number"},{n:"start",ar:"تاريخ البدء",t:"date"},{n:"end",ar:"تاريخ الانتهاء",t:"date"},{n:"_l",ar:"أماكن التنفيذ (أكثر من موقع)",en:"Execution Locations",html:checks,full:true},{n:"notes",ar:"ملاحظات",ta:1,full:true}],t,
+  async d=>{if(d.no&&L(S.tenders).some(x=>x.id!==id&&x.no===d.no))throw new Error(`رقم المناقصة ${d.no} مستخدم في مناقصة أخرى.`);
+   const o=clean({seq:d.seq?+d.seq:null,no:d.no,title:d.title,period:d.period,status:d.status,contractor:d.contractor,count:d.count!==""?+d.count:null,start:d.start,end:d.end,notes:d.notes});o.locs=$$("#locs input:checked").map(x=>x.value);
+   const nid=id||uid();await put("tenders",nid,o);if(!id)openDetail("tender",nid)});
+ $("#addCo").onclick=()=>quickAdd("companies",$("#i_contractor"),"اسم الشركة الجديدة");
+ $("#addLoc").onclick=()=>quickAdd("locations",document.createElement("select"),"اسم الموقع الجديد");
+};
+ACT.delTender=async id=>{const n=L(S.sweepers).filter(s=>s.tender===id).length;if(n)return toast(`لا يمكن الحذف: تتبعها ${n} كناسة. انقلها أو احذفها أولًا.`,true);if(!await ask("حذف هذه المناقصة مع مرفقاتها؟"))return;await delAttsOf(id);await rm("tenders",id);go("tenders");toast("تم الحذف")};
+
+ACT.newSweeper=tid=>ACT.editSweeper(null,tid);
+ACT.editSweeper=(id,tid)=>{const s=id?S.sweepers[id]:{tender:tid||filt.tender||"",status:"tbd",code:nextCode()};
+ const modOpts=c=>opts(byName(S.models).filter(m=>!c||m.cat===c),s.model,m=>m.name+(m.maker?" — "+m.maker:""),"— يُستكمل —");
+ form(id?"تعديل الكناسة "+s.code:"إضافة كناسة",[{n:"code",ar:"المعرّف الداخلي",en:"Internal ID",req:1,ltr:1},{n:"tender",ar:"المناقصة",req:1,sel:opts(tenders(),s.tender,tLabel)},{n:"_o",ar:"الشركة المنفذة / المالكة",html:'<div id="owner" style="padding:10px 0;font-weight:400"></div>'},{n:"status",ar:"الحالة التشغيلية",sel:optsMap(SS,s.status||"tbd")},
+  {n:"cat",ar:"التصنيف",en:"Category",sel:opts(cats(),s.cat,nm,"— يُستكمل —")},{n:"model",ar:"الموديل",en:"Model",sel:modOpts(s.cat)},{n:"chassis",ar:"رقم الشاسية",en:"Chassis No.",ltr:1},{n:"plate",ar:"رقم اللوحة المعدنية",en:"Plate No.",ltr:1},
+  {n:"loc",ar:"موقع التشغيل",html:`<div class="row" style="flex-wrap:nowrap"><select id="i_loc" name="loc">${opts(byName(S.locations),s.loc,nm,"— يُستكمل —")}</select><button type="button" class="btn sm" id="addL">+ جديد</button></div>`},{n:"move",ar:"تاريخ النقل للموقع الجديد",t:"date",v:today()},
+  {n:"recv",ar:"تاريخ الاستلام",t:"date"},{n:"comm",ar:"تاريخ التشغيل",t:"date"},{n:"notes",ar:"ملاحظات",ta:1,full:true}],s,
+  async d=>{const n=norm(d.chassis);const dup=n&&L(S.sweepers).find(x=>x.id!==id&&x.chassisN===n);if(dup)throw new Error(`رقم الشاسية مسجّل مسبقًا للكناسة ${dup.code}. لا يمكن تكراره.`);
+   if(L(S.sweepers).some(x=>x.id!==id&&x.code===d.code))throw new Error(`المعرّف ${d.code} مستخدم لكناسة أخرى.`);
+   if(d.model)d.cat=S.models[d.model]?.cat||d.cat;
+   let hist=[...(s.hist||[])].map(h=>({...h}));
+   if((d.loc||"")!==(s.loc||"")){const md=d.move||today();hist.forEach(h=>{if(!h.to)h.to=md});if(d.loc)hist.push({loc:d.loc,from:id?md:(d.comm||d.recv||md)})}
+   const o=clean({code:d.code,tender:d.tender,status:d.status,cat:d.cat,model:d.model,chassis:d.chassis,chassisN:n,plate:d.plate,loc:d.loc,recv:d.recv,comm:d.comm,notes:d.notes});o.hist=hist;
+   const nid=id||uid();await put("sweepers",nid,o);if(!id)openDetail("sweeper",nid)},`<div id="dup"></div>`);
+ const tS=$("#i_tender"),ow=()=>{const t=S.tenders[tS.value],c=t&&S.companies[t.contractor];$("#owner").innerHTML=!t?'<span class="sub">تُحدَّد من المناقصة</span>':c?E(nm(c)):'<span class="tbd">يُستكمل</span> <span class="sub">حدّدها في بيانات المناقصة</span>'};tS.onchange=ow;ow();
+ const mv=$('[data-f="move"]');mv.hidden=true;$("#i_loc").onchange=e=>mv.hidden=!(id&&s.loc&&e.target.value!==s.loc);
+ $("#i_cat").onchange=e=>{$("#i_model").innerHTML=modOpts(e.target.value)};$("#i_model").onchange=e=>{const m=S.models[e.target.value];if(m)$("#i_cat").value=m.cat};
+ $("#i_chassis").oninput=e=>{const n=norm(e.target.value),dup=n&&L(S.sweepers).find(x=>x.id!==id&&x.chassisN===n);$("#dup").innerHTML=dup?`<div class="note err">تنبيه: رقم الشاسية «${E(e.target.value)}» مسجّل مسبقًا للكناسة <b class="l">${E(dup.code)}</b> (${E(tLabel(S.tenders[dup.tender]))}).</div>`:""};
+ $("#addL").onclick=()=>quickAdd("locations",$("#i_loc"),"اسم الموقع الجديد");
+};
+function nextCode(){let m=0;L(S.sweepers).forEach(s=>{const r=/^SW-(\d+)$/.exec(s.code||"");if(r)m=Math.max(m,+r[1])});return "SW-"+String(m+1).padStart(4,"0")}
+ACT.delSweeper=async id=>{if(!await ask(`حذف الكناسة ${E(S.sweepers[id].code)} مع كل مرفقاتها؟`))return;await delAttsOf(id);await rm("sweepers",id);go("sweepers");toast("تم الحذف")};
+
+ACT.newCat=()=>ACT.editCat(null);
+ACT.editCat=id=>{const c=id?S.cats[id]:{sort:cats().length+1};form(id?"إعادة تسمية التصنيف":"إضافة تصنيف",[{n:"name",ar:"الاسم بالعربية",req:1},{n:"en",ar:"الاسم بالإنجليزية",ltr:1},{n:"sort",ar:"الترتيب",t:"number"}],c,async d=>put("cats",id||uid(),clean({name:d.name,en:d.en,sort:d.sort?+d.sort:null})))};
+ACT.delCat=async id=>{if(L(S.models).some(m=>m.cat===id)||L(S.sweepers).some(s=>s.cat===id))return toast("لا يمكن الحذف: التصنيف مرتبط بموديلات أو كناسات.",true);if(!await ask("حذف هذا التصنيف؟"))return;await rm("cats",id);toast("تم الحذف")};
+ACT.newModel=cat=>ACT.editModel(null,cat);
+ACT.editModel=(id,cat)=>{const m=id?S.models[id]:{cat};form(id?"تعديل موديل":"إضافة موديل",[{n:"name",ar:"اسم الموديل",en:"Model Name",req:1,ltr:1,hint:"بالإنجليزية كما في كتالوج المصنّع"},{n:"cat",ar:"التصنيف",req:1,sel:opts(cats(),m.cat,nm)},{n:"maker",ar:"الشركة المصنّعة",en:"Manufacturer",ltr:1},{n:"terms",ar:"مصطلحات فنية",en:"Technical Terms",ltr:1},{n:"desc",ar:"الوصف بالعربية",ta:1,full:true}],m,
+ async d=>{if(/[\u0600-\u06FF]/.test(d.name))throw new Error("اسم الموديل يُكتب بالإنجليزية؛ ضع الوصف العربي في حقل الوصف.");const nid=id||uid();await put("models",nid,clean(d));
+  if(id)for(const s of L(S.sweepers).filter(s=>s.model===id&&s.cat!==d.cat))await put("sweepers",s.id,{...s,cat:d.cat,id:undefined});if(!id)openDetail("model",nid)})};
+ACT.delModel=async id=>{if(L(S.sweepers).some(s=>s.model===id))return toast("لا يمكن الحذف: الموديل مرتبط بكناسات.",true);if(!await ask("حذف هذا الموديل مع كتالوجاته؟"))return;await delAttsOf(id);await rm("models",id);go("models");toast("تم الحذف")};
+
+ACT.newCo=()=>ACT.editCo(null);
+ACT.editCo=id=>{const c=id?S.companies[id]:{};form(id?"تعديل شركة":"إضافة شركة",[{n:"name",ar:"الاسم بالعربية",req:1},{n:"en",ar:"الاسم بالإنجليزية",ltr:1},{n:"phone",ar:"الهاتف",ltr:1,t:"tel"},{n:"email",ar:"البريد الإلكتروني",ltr:1,t:"email"},{n:"notes",ar:"ملاحظات",ta:1,full:true}],c,async d=>put("companies",id||uid(),clean(d)),id?`<button class="btn del sm" id="dl" style="margin-top:12px">حذف الشركة</button>`:"");
+ id&&($("#dl").onclick=async()=>{const n=L(S.tenders).filter(t=>t.contractor===id).length;if(n){err(`لا يمكن الحذف: الشركة مرتبطة بـ ${n} مناقصة.`);return}closeDlg();if(await ask("حذف هذه الشركة؟")){await rm("companies",id);toast("تم الحذف")}})};
+ACT.newLoc=()=>ACT.editLoc(null);
+ACT.editLoc=id=>{const l=id?S.locations[id]:{};form(id?"تعديل موقع":"إضافة موقع",[{n:"name",ar:"اسم الموقع",req:1},{n:"en",ar:"الاسم بالإنجليزية",ltr:1},{n:"area",ar:"المنطقة"},{n:"notes",ar:"ملاحظات",ta:1,full:true}],l,async d=>put("locations",id||uid(),clean(d)),id?`<button class="btn del sm" id="dl" style="margin-top:12px">حذف الموقع</button>`:"");
+ id&&($("#dl").onclick=async()=>{const n=L(S.sweepers).filter(s=>s.loc===id).length+L(S.tenders).filter(t=>(t.locs||[]).includes(id)).length;if(n){err("لا يمكن الحذف: الموقع مرتبط بمناقصات أو كناسات.");return}closeDlg();if(await ask("حذف هذا الموقع؟")){await rm("locations",id);toast("تم الحذف")}})};
+
+/* ---------- attachments ---------- */
+const MAXF=300*1048576;
+ACT.upload=(ref,t)=>{const[et,eid]=ref.split(":");const types=Object.entries(DT).filter(([,v])=>v[2].split(",").includes(et));
+ openDlg(`<h3>إرفاق ملفات</h3><div class="note">PDF، Word، Excel، PowerPoint، الصور وغيرها — يُحفظ الملف كاملًا داخل التطبيق على هذا الجهاز. يمكن التصوير بالكاميرا مباشرة.</div><form class="form" id="frm"><label>نوع المستند<select id="u_type">${types.map(([k,v])=>`<option value="${k}" ${k===t?"selected":""}>${E(v[0])} (${E(v[1])})</option>`).join("")}</select></label><label>تاريخ المستند<input type="date" id="u_date"></label>
+ <label class="full">الملفات<input type="file" id="u_files" multiple></label><label class="full">وصف مختصر<textarea id="u_desc"></textarea></label></form><div id="ferr"></div><div id="prog"></div>
+ <div class="foot"><button class="btn pri" id="sv">حفظ</button><button class="btn" id="cn">إلغاء</button></div>`);
+ $("#cn").onclick=closeDlg;
+ $("#sv").onclick=async()=>{const files=[...$("#u_files").files];if(!files.length)return err("اختر ملفًا واحدًا على الأقل.");$("#sv").disabled=true;const bad=[];
+  for(let i=0;i<files.length;i++){$("#prog").innerHTML=`<div class="note">جارٍ حفظ ${i+1} من ${files.length}: ${E(files[i].name)}</div>`;
+   try{await saveFile(files[i],et,eid,$("#u_type").value,$("#u_date").value,$("#u_desc").value.trim())}catch(e){bad.push(files[i].name+": "+(e.message||e))}}
+  $("#prog").innerHTML="";const b=$("#sv");if(b)b.disabled=false;if(bad.length)return err(bad.join(" · "));closeDlg();toast(files.length>1?`تم حفظ ${files.length} ملفات`:"تم حفظ الملف")};
+};
+async function toJpeg(file){const url=URL.createObjectURL(file);try{const img=new Image();img.src=url;await img.decode();const c=document.createElement("canvas");const k=Math.min(1,4000/Math.max(img.naturalWidth,img.naturalHeight));c.width=img.naturalWidth*k;c.height=img.naturalHeight*k;c.getContext("2d").drawImage(img,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,"image/jpeg",.88))}finally{URL.revokeObjectURL(url)}}
+const MIME={pdf:"application/pdf",png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",gif:"image/gif",webp:"image/webp",heic:"image/heic",heif:"image/heif",doc:"application/msword",docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document",xls:"application/vnd.ms-excel",xlsx:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",ppt:"application/vnd.ms-powerpoint",pptx:"application/vnd.openxmlformats-officedocument.presentationml.presentation",csv:"text/csv",txt:"text/plain",zip:"application/zip"};
+async function saveFile(file,et,eid,type,date,desc){
+ let blob=file,name=file.name||"photo.jpg";const ext=(name.split(".").pop()||"").toLowerCase();let mime=file.type||MIME[ext]||"application/octet-stream";
+ if(/^image\/(heic|heif)$/.test(mime)){try{const j=await toJpeg(file);if(j){blob=j;mime="image/jpeg";name=name.replace(/\.[^.]+$/,"")+".jpg"}}catch(e){}}
+ if(blob.size>MAXF)throw new Error("الملف أكبر من 300 ميغابايت");
+ if(L(S.atts).some(a=>a.eid===eid&&a.name===name&&a.size===blob.size))throw new Error("هذا الملف مرفق مسبقًا بهذا السجل");
+ const id=uid();await putFile(id,new Blob([await blob.arrayBuffer()],{type:mime}));
+ await put("atts",id,clean({et,eid,type,name,mime,size:blob.size,desc,date,added:now()}));
+}
+async function delAttsOf(eid){for(const a of L(S.atts).filter(a=>a.eid===eid))await rm("atts",a.id)}
+ACT.delAtt=async id=>{const a=S.atts[id];if(!await ask(`حذف الملف «${E(a.name)}»؟`))return;await rm("atts",id);toast("تم الحذف")};
+ACT.editAtt=id=>{const a=S.atts[id];const types=Object.fromEntries(Object.entries(DT).filter(([,v])=>v[2].split(",").includes(a.et)).map(([k,v])=>[k,v[0]]));form("تعديل بيانات المرفق",[{n:"type",ar:"نوع المستند",sel:optsMap(types,a.type)},{n:"date",ar:"تاريخ المستند",t:"date"},{n:"desc",ar:"وصف مختصر",ta:1,full:true}],a,async d=>{const o={...a,type:d.type,date:d.date||null,desc:d.desc||null};await put("atts",id,clean(o))})};
+async function fileOf(id){const a=S.atts[id],b=await getFile(id);if(!b)throw new Error("محتوى هذا الملف غير موجود على هذا الجهاز. استورد ملف مزامنة يحتوي على المرفقات.");return new File([b],a.name,{type:a.mime||b.type})}
+ACT.openFile=async id=>{const f=await fileOf(id);
+ if(/^image\//.test(f.type)){const u=URL.createObjectURL(f);openDlg(`<h3>${E(f.name)}</h3><div class="in"><img src="${u}" alt="" style="max-width:100%;display:block;margin:auto"></div><div class="foot"><button class="btn pri" id="shr">حفظ / مشاركة</button><button class="btn" id="cls">إغلاق</button></div>`);$("#cls").onclick=()=>{URL.revokeObjectURL(u);closeDlg()};$("#shr").onclick=()=>run(()=>shareOrSave(f));return}
+ if(isTouch())return shareOrSave(f);
+ const u=URL.createObjectURL(f);const w=window.open(u,"_blank");if(!w)dl(f,f.name);setTimeout(()=>URL.revokeObjectURL(u),120000)};
+ACT.getFile=async id=>shareOrSave(await fileOf(id));
+/* ---------- sync / backup ---------- */
+const TD=new TextDecoder();
+async function readZip(file){const buf=new Uint8Array(await file.arrayBuffer());const dv=new DataView(buf.buffer,buf.byteOffset,buf.byteLength);
+ let e=-1;for(let i=buf.length-22;i>=Math.max(0,buf.length-65557);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
+ if(e<0)throw new Error("هذا ليس ملف مزامنة صادرًا من التطبيق.");
+ const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out={};
+ for(let k=0;k<n;k++){if(dv.getUint32(p,true)!==0x02014b50)throw new Error("ملف المزامنة تالف.");const m=dv.getUint16(p+10,true),cv=dv.getUint32(p+16,true),cs=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);const name=TD.decode(buf.subarray(p+46,p+46+nl));
+  if(m!==0)throw new Error("صيغة غير مدعومة — استخدم ملفًا صادرًا من هذا التطبيق مباشرة.");
+  const st=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),d=buf.subarray(st,st+cs);if(crc(d)!==cv)throw new Error("الملف تالف أو ناقص ("+name+"). أعد تصديره.");out[name]=d;p+=46+nl+xl+cl}
+ return out}
+async function buildSync(withFiles){const recs=await ST.allRecs();const files=[["manifest.json",JSON.stringify({app:"kanasat",v:1,device:META.device||"",created:now(),records:recs.length})],["records.json",JSON.stringify(recs)]];let nf=0;
+ if(withFiles)for(const r of recs)if(r.col==="atts"&&!r.del){const b=await getFile(r.id);if(b){files.push(["files/"+r.id,new Uint8Array(await b.arrayBuffer())]);nf++}}
+ return{blob:zip(files),nf,nr:recs.length}}
+async function importSync(file,mode){
+ const z=await readZip(file);if(!z["records.json"]||!z["manifest.json"])throw new Error("الملف لا يحتوي على بيانات التطبيق.");
+ const man=JSON.parse(TD.decode(z["manifest.json"]));if(man.app!=="kanasat")throw new Error("هذا الملف ليس من تطبيق كناسات البلدية.");
+ const recs=JSON.parse(TD.decode(z["records.json"]));
+ if(mode==="replace"){await ST.clearAll();applyAll([])}
+ const take=recs.filter(r=>{const l=RAW[r.k];return!l||r.u>l.u});
+ for(let i=0;i<take.length;i+=500)await writeRecs(take.slice(i,i+500));
+ let added=0,missing=0;
+ for(const r of L(RAW))if(r.col==="atts"){if(r.del){if(await ST.hasFile(r.id))await ST.delFile(r.id)}else if(!(await ST.hasFile(r.id))){const d=z["files/"+r.id];if(d){await putFile(r.id,new Blob([d],{type:r.data?.mime||""}));added++}else missing++}}
+ await setMeta("lastImport",Date.now());await setMeta("lastImportFrom",man.device||"");
+ return{changed:take.length,total:recs.length,added,missing,man}}
+VIEWS.sync=()=>{const f=d=>d?new Date(d).toLocaleString("ar"):"—";const stale=META.lastChange&&(!META.lastExport||META.lastChange>META.lastExport);
+ return `<div class="top"><div><h2>المزامنة والنسخ الاحتياطي</h2><p class="sub">البيانات محفوظة داخل هذا الجهاز وتعمل دون إنترنت. لنقلها بين الآيباد والكمبيوتر صدّر ملف مزامنة من جهاز واستورده في الآخر.</p></div></div>
+ ${stale?'<div class="note">توجد تعديلات لم تُصدَّر بعد في ملف مزامنة.</div>':""}
+ <div class="grid">
+ <div class="card"><h3 style="margin-top:0">1) تصدير ملف مزامنة / نسخة احتياطية</h3><p class="sub">ملف واحد يضم كل البيانات وكل المرفقات.</p>
+  <label class="row" style="margin-bottom:10px"><input type="checkbox" id="wf" checked style="width:22px;min-height:22px"> تضمين المرفقات (موصى به)</label>
+  <button class="btn pri" data-a="doExport">تصدير الملف</button><div id="exr"></div></div>
+ <div class="card"><h3 style="margin-top:0">2) استيراد ملف مزامنة</h3><p class="sub">اختر ملف المزامنة (يبدأ اسمه بـ <span class="l">kanasat_</span>). «دمج» يحتفظ بأحدث نسخة من كل سجل من الجهازين.</p>
+  <input type="file" id="imf"><div class="row" style="margin-top:10px"><button class="btn pri" data-a="doImport" data-id="merge">دمج (مزامنة)</button><button class="btn del" data-a="doImport" data-id="replace">استعادة كاملة (استبدال)</button></div><div id="imr"></div></div>
+ <div class="card"><h3 style="margin-top:0">هذا الجهاز</h3><dl class="kv"><dt>اسم الجهاز</dt><dd><div class="row" style="flex-wrap:nowrap"><input id="devn" value="${E(META.device||"")}"><button class="btn sm" data-a="saveDev">حفظ</button></div></dd>
+  <dt>آخر تعديل</dt><dd>${f(META.lastChange)}</dd><dt>آخر تصدير</dt><dd>${f(META.lastExport)}</dd><dt>آخر استيراد</dt><dd>${f(META.lastImport)}${META.lastImportFrom?" (من "+E(META.lastImportFrom)+")":""}</dd><dt>المساحة المستخدمة</dt><dd id="usage">…</dd></dl></div>
+ <div class="card"><h3 style="margin-top:0">خطوات النقل</h3><ol><li>على الجهاز الذي عدّلت فيه: «تصدير الملف» ثم احفظه في Files أو أرسله بـ AirDrop أو انسخه على فلاش.</li><li>على الجهاز الآخر: «استيراد ملف مزامنة» ← اختر الملف ← «دمج».</li><li>إن عدّلت على الجهازين، كرّر الخطوتين في الاتجاه المعاكس فيتطابقان.</li><li>احتفظ بآخر ملف كنسخة احتياطية في مكان آمن (iCloud Drive أو فلاش).</li></ol></div></div>`};
+ACT.saveDev=async()=>{await setMeta("device",$("#devn").value.trim()||"جهاز");toast("تم الحفظ")};
+ACT.doExport=async()=>{$("#exr").innerHTML='<div class="note">جارٍ تجهيز الملف…</div>';const r=await buildSync($("#wf").checked);const name=`kanasat_${(META.device||"device").replace(/[^\w\u0600-\u06FF-]+/g,"_")}_${today()}_${hm().replace(":","")}.zip`;
+ await shareOrSave(new File([r.blob],name,{type:"application/octet-stream"}));await setMeta("lastExport",Date.now());$("#exr").innerHTML=`<div class="note ok">تم تجهيز الملف (${fmtSize(r.blob.size)}): ${r.nr} سجل و${r.nf} مرفق.</div>`;setStatus()};
+ACT.doImport=async mode=>{const f=$("#imf").files[0];if(!f)return toast("اختر ملف المزامنة أولًا",true);
+ if(mode==="replace"&&!await ask("ستُحذف كل البيانات الحالية على هذا الجهاز وتُستبدل بمحتوى الملف. يُنصح بتصدير نسخة أولًا.","استبدال"))return;
+ $("#imr").innerHTML='<div class="note">جارٍ التحقق والاستيراد…</div>';
+ try{const r=await importSync(f,mode);render();setTimeout(()=>{const el=$("#imr");if(el)el.innerHTML=`<div class="note ok">تم: ${r.changed} سجل محدَّث من أصل ${r.total} · ${r.added} مرفق جديد${r.missing?` · <b>${r.missing} مرفق غير موجود في الملف</b> (صُدّر بدون مرفقات)`:""}<br>الملف من: ${E(r.man.device||"؟")} بتاريخ ${E(r.man.created)}</div>`},50)}
+ catch(e){$("#imr").innerHTML=`<div class="note err">${E(e.message)}</div>`}};
+
+/* ---------- print / PDF ---------- */
+function doPrint(title,html){if(CLOUD){const css=[...document.styleSheets].map(x=>{try{return[...x.cssRules].map(r=>r.cssText).join("\n")}catch(e){return""}}).join("\n");const doc=`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>${E(title)}</title><style>${css}</style><style>body{background:#fff;padding:16px}#print{display:block!important;color:#000}</style></head><body><div id="print"><div class="ph"><div><b>مشروع كناسات البلدية 2025–2026</b><h1>${E(title)}</h1></div><div>${E(now())}</div></div>${html}</div><script>print()<\/script></body></html>`;return dl(new Blob([doc],{type:"text/html"}),title.replace(/[\\/:*?"<>|]/g,"-")+".html")}$("#print").innerHTML=`<div class="ph"><div><b>مشروع كناسات البلدية 2025–2026</b><h1>${E(title)}</h1></div><div>${E(now())}</div></div>`+html;setTimeout(()=>window.print(),80)}
+const pkv=rows=>`<table class="pk"><tbody>${rows.map(([k,v])=>`<tr><th>${E(k)}</th><td>${v}</td></tr>`).join("")}</tbody></table>`;
+const patt=list=>list.length?`<table><thead><tr><th>الملف</th><th>النوع</th><th>أُضيف</th><th>الوصف</th></tr></thead><tbody>${list.map(a=>`<tr><td>${E(a.name)}</td><td>${E(DT[a.type]?.[0]||a.type)}</td><td>${E(a.added)}</td><td>${E(a.desc||"")}</td></tr>`).join("")}</tbody></table>`:"<p>لا توجد مرفقات.</p>";
+ACT.printTender=id=>{const t=S.tenders[id],sw=filterSweepers({tender:id});doPrint("تقرير المناقصة "+(t.no||"م"+t.seq),pkv([["رقم المناقصة (Tender No.)",E(t.no||"يُستكمل")],["العنوان",E(t.title||"")],["الفترة",E(t.period||"")],["الشركة المنفذة / المالكة",E(nm(S.companies[t.contractor])||"يُستكمل")],["أماكن التنفيذ",E((t.locs||[]).map(i=>S.locations[i]?.name).filter(Boolean).join("، ")||"يُستكمل")],["عدد الكناسات المقرر / المسجّل",`${E(t.count??"يُستكمل")} / ${sw.length}`],["الحالة",E(TS[t.status||"tbd"])],["البدء / الانتهاء",E((t.start||"—")+" / "+(t.end||"—"))],["ملاحظات",E(t.notes||"")]])
+ +`<h2>الكناسات (${sw.length})</h2><table><thead><tr><th>المعرّف</th><th>Chassis No.</th><th>Plate No.</th><th>التصنيف</th><th>Model</th><th>الموقع</th><th>الحالة</th><th>PDI</th></tr></thead><tbody>${sw.map(s=>{const v=sweeperView(s);return `<tr><td>${E(s.code)}</td><td>${E(s.chassis||"")}</td><td>${E(s.plate||"")}</td><td>${E(v.cat?.name||"")}</td><td>${E(v.mo?.name||"")}</td><td>${E(v.lo?.name||"")}</td><td>${E(SS[s.status||"tbd"])}</td><td>${v.atts.some(a=>a.type==="PDI")?"✓":"—"}</td></tr>`}).join("")}</tbody></table><h2>المرفقات</h2>`+patt(L(S.atts).filter(a=>a.eid===id)))};
+ACT.printSweeper=id=>{const s=sweeperView(S.sweepers[id]);doPrint("تقرير الكناسة "+s.code,pkv([["المعرّف الداخلي",E(s.code)],["المناقصة",E(tLabel(s.t))],["الشركة المنفذة / المالكة",E(nm(s.co)||"يُستكمل")],["التصنيف (Category)",E(s.cat?.name||"يُستكمل")],["الموديل (Model)",E(s.mo?.name||"يُستكمل")],["رقم الشاسية (Chassis No.)",E(s.chassis||"يُستكمل")],["رقم اللوحة (Plate No.)",E(s.plate||"يُستكمل")],["موقع التشغيل",E(s.lo?.name||"يُستكمل")],["الاستلام / التشغيل",E((s.recv||"—")+" / "+(s.comm||"—"))],["الحالة التشغيلية",E(SS[s.status||"tbd"])],["ملاحظات",E(s.notes||"")]])
+ +`<h2>سجل المواقع</h2>${(s.hist||[]).length?`<table><thead><tr><th>الموقع</th><th>من</th><th>إلى</th></tr></thead><tbody>${s.hist.map(h=>`<tr><td>${E(S.locations[h.loc]?.name||"")}</td><td>${E(h.from||"")}</td><td>${E(h.to||"حالي")}</td></tr>`).join("")}</tbody></table>`:"<p>—</p>"}<h2>المرفقات</h2>`+patt(s.atts))};
+
+/* ---------- Excel export (xlsx without libraries) ---------- */
+const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc=u=>{let c=0xFFFFFFFF;for(const b of u)c=crcT[(c^b)&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+function zip(files){const te=new TextEncoder(),parts=[],cd=[];let off=0;for(const[n,s]of files){const nb=te.encode(n),d=typeof s==="string"?te.encode(s):s,c=crc(d);const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint32(14,c,true);h.setUint32(18,d.length,true);h.setUint32(22,d.length,true);h.setUint16(26,nb.length,true);parts.push(h,nb,d);
+ const e=new DataView(new ArrayBuffer(46));e.setUint32(0,0x02014b50,true);e.setUint16(4,20,true);e.setUint16(6,20,true);e.setUint16(8,0x0800,true);e.setUint32(16,c,true);e.setUint32(20,d.length,true);e.setUint32(24,d.length,true);e.setUint16(28,nb.length,true);e.setUint32(42,off,true);cd.push(e,nb);off+=30+nb.length+d.length}
+ const cs=cd.reduce((a,x)=>a+x.byteLength,0),end=new DataView(new ArrayBuffer(22));end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);end.setUint32(12,cs,true);end.setUint32(16,off,true);return new Blob([...parts,...cd,end])}
+const X=s=>String(s??"").replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const col=i=>{let s="";i++;while(i){const r=(i-1)%26;s=String.fromCharCode(65+r)+s;i=Math.floor((i-1)/26)}return s};
+function xlsx(sheets){const f=[["[Content_Types].xml",`<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>${sheets.map((_,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join("")}</Types>`],
+ ["_rels/.rels",`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+ ["xl/workbook.xml",`<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s,i)=>`<sheet name="${X(s[0])}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join("")}</sheets></workbook>`],
+ ["xl/_rels/workbook.xml.rels",`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${sheets.map((_,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join("")}<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+ ["xl/styles.xml",`<?xml version="1.0" encoding="UTF-8"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Arial"/><family val="2"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Arial"/><family val="2"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF111214"/></patternFill></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`]];
+ sheets.forEach(([n,h,rows],i)=>{const w=h.map((x,j)=>Math.min(50,Math.max(10,String(x).length+2,...rows.slice(0,300).map(r=>String(r[j]??"").length+2))));
+  f.push([`xl/worksheets/sheet${i+1}.xml`,`<?xml version="1.0" encoding="UTF-8"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetViews><sheetView rightToLeft="1" workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${w.map((x,j)=>`<col min="${j+1}" max="${j+1}" width="${x}" customWidth="1"/>`).join("")}</cols><sheetData>${[h,...rows].map((r,ri)=>`<row r="${ri+1}">${r.map((v,ci)=>typeof v==="number"&&ri?`<c r="${col(ci)}${ri+1}"><v>${v}</v></c>`:`<c r="${col(ci)}${ri+1}" ${ri?"":'s="1"'} t="inlineStr"><is><t xml:space="preserve">${X(v)}</t></is></c>`).join("")}</row>`).join("")}</sheetData></worksheet>`])});
+ return zip(f)}
+function sheetT(){return["المناقصات",["م","رقم المناقصة","العنوان","الفترة","الشركة المنفذة / المالكة","أماكن التنفيذ","العدد المقرر","المسجّل","الحالة","ملاحظات"],tenders().map(t=>[t.seq??"",t.no||"يُستكمل",t.title||"",t.period||"",S.companies[t.contractor]?.name||"يُستكمل",(t.locs||[]).map(i=>S.locations[i]?.name).filter(Boolean).join("، "),t.count??"يُستكمل",L(S.sweepers).filter(s=>s.tender===t.id).length,TS[t.status||"tbd"],t.notes||""])]}
+function sheetS(list){return["الكناسات",["المعرّف","المناقصة","الشركة المنفذة / المالكة","التصنيف","الموديل","رقم الشاسية","رقم اللوحة","موقع التشغيل","الاستلام","التشغيل","الحالة","PDI","ملاحظات"],list.map(s=>{const v=sweeperView(s);return[s.code,tLabel(v.t),v.co?.name||"",v.cat?.name||"",v.mo?.name||"",s.chassis||"",s.plate||"",v.lo?.name||"",s.recv||"",s.comm||"",SS[s.status||"tbd"],v.atts.some(a=>a.type==="PDI")?"نعم":"لا",s.notes||""]})]}
+function sheetM(){return["الموديلات",["التصنيف","الموديل","الشركة المصنّعة","الوصف","مصطلحات فنية","الكناسات","الكتالوجات"],byName(S.models).map(m=>[S.cats[m.cat]?.name||"",m.name,m.maker||"",m.desc||"",m.terms||"",L(S.sweepers).filter(s=>s.model===m.id).length,CATS4.filter(c=>L(S.atts).some(a=>a.eid===m.id&&a.type===c)).length+" / 4"])]}
+function sheetA(){return["المرفقات",["الملف","النوع","مرتبط بـ","الحجم KB","أُضيف","الوصف"],L(S.atts).map(a=>[a.name,DT[a.type]?.[0]||a.type,attLabel(a),Math.round(a.size/102.4)/10,a.added||"",a.desc||""])]}
+async function exportX(name,sheets){await shareOrSave(new File([xlsx(sheets)],name+"_"+today()+".xlsx",{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}))}
+ACT.exportAll=()=>exportX("مشروع_الكناسات",[sheetT(),sheetS(filterSweepers({})),sheetM(),sheetA()]);
+ACT.exportTenders=()=>exportX("المناقصات",[sheetT()]);
+ACT.exportSweepers=()=>exportX("الكناسات",[sheetS(filterSweepers(filt))]);
+
+/* ---------- binding ---------- */
+function bindView(){
+ const V=$("#view");
+ $$("[data-a]",V).forEach(b=>b.onclick=e=>{e.preventDefault();e.stopPropagation();const[id,t]=[b.dataset.id,b.dataset.t];run(()=>ACT[b.dataset.a](id,t))});
+ $$("[data-open]",V).forEach(r=>r.onclick=e=>{if(e.target.closest("button,a:not([data-open])"))return;e.preventDefault();const[k,id]=r.dataset.open.split(":");openDetail(k,id)});
+ $$("[data-back]",V).forEach(b=>b.onclick=()=>{detail=stack.pop()||null;render()});
+ $$("[data-clear]",V).forEach(b=>b.onclick=e=>{e.preventDefault();filt={};render()});
+ $$("[data-go]",V).forEach(a=>a.onclick=e=>{e.preventDefault();const f=JSON.parse(a.dataset.f||"{}");location.hash="#"+a.dataset.go;view=a.dataset.go;detail=null;filt=f;render()});
+ $$(".bar a[data-f]",V).forEach(a=>a.onclick=e=>{e.preventDefault();filt=JSON.parse(a.dataset.f);location.hash="#sweepers";view="sweepers";render()});
+ $$(".filters input,.filters select",V).forEach(el=>{const k=el.id.slice(2);const h=()=>{filt={...filt,[k]:el.value};if(k==="cat")filt.model="";const f=document.activeElement?.id;render();if(f){requestAnimationFrame(()=>{const x=document.getElementById(f);if(x){x.focus();if(x.setSelectionRange&&x.type==="text"){const n=x.value.length;x.setSelectionRange(n,n)}}})}};el.tagName==="SELECT"?el.onchange=h:el.oninput=debounce(h,250)});
+}
+const debounce=(f,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>f(...a),ms)}};
+async function run(f){try{await f()}catch(e){toast(e.message||String(e),true)}}
+$("#nav").addEventListener("click",e=>{const a=e.target.closest("a");if(a&&a.getAttribute("href")==="#"+view&&detail){detail=null;render()}filt={}});
+
+/* ---------- boot ---------- */
+async function start(){
+ const h=location.hash.slice(1);if(VIEWS[h])view=h;render();
+ let recs;try{recs=await ST.init()}catch(e){$("#view").innerHTML=`<div class="note err">تعذّر فتح البيانات: ${E(e.message||e)}${CLOUD?"":". إن كنت في التصفح الخاص فافتح التطبيق بشكل عادي."}</div>`;return}
+ if(recs===null){$("#view").innerHTML='<div class="note err">تعذّر الوصول إلى البيانات حتى الآن. تحقق من الاتصال ثم أعد فتح الصفحة.</div>';return}
+ applyAll(recs);
+ if(!CLOUD&&!recs.length&&!META.seeded){const seed=[];for(let i=1;i<=5;i++)seed.push({k:"cats/c"+i,col:"cats",id:"c"+i,data:{name:`التصنيف ${i} (يُستكمل)`,en:"Category "+i,sort:i},u:1,del:0});
+  for(let i=1;i<=19;i++){const id="t"+String(i).padStart(2,"0");seed.push({k:"tenders/"+id,col:"tenders",id,data:{seq:i,title:`المناقصة ${i} — يُستكمل`,period:"2025–2026",status:"tbd",locs:[]},u:1,del:0})}
+  await writeRecs(seed);await setMeta("seeded",1)}
+ if(!META.device)await setMeta("device",CLOUD?"حساب Claude":isTouch()?"iPad":"الكمبيوتر");
+ if(!CLOUD){try{navigator.storage?.persist?.()}catch(e){}}
+ COLS.forEach(c=>live[c]=true);setStatus();render();
+ if(!CLOUD&&"serviceWorker" in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+start();
+})();
+</script>
+
+</body>
+</html>
